@@ -1,4 +1,4 @@
-name: Build Merged ARM64 APK
+name: Build My Connection ARM64 APK
 
 on:
   push:
@@ -23,7 +23,10 @@ jobs:
             if [ -n "$FOUND_SETTINGS" ]; then
               echo "project_dir=$(dirname "$FOUND_SETTINGS")" >> "$GITHUB_OUTPUT"
             else
-              ZIP_FILE=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
+              ZIP_FILE=$(find . -maxdepth 2 -name "my-connection-*.zip" | head -n 1)
+              if [ -z "$ZIP_FILE" ]; then
+                ZIP_FILE=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
+              fi
               if [ -n "$ZIP_FILE" ]; then
                 mkdir -p extracted_project
                 unzip -o "$ZIP_FILE" -d extracted_project
@@ -59,5 +62,5 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: fossify-merged-oneui95-arm64-apk
+          name: my-connection-arm64-apk
           path: ${{ steps.find_project.outputs.project_dir }}/app/build/outputs/apk/release/*arm64-v8a*.apk
